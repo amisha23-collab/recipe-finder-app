@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recipe Finder</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { font-family: 'Roboto', sans-serif; background-color: #fff8f0; }
+</style>
+</head>
+<body class="text-gray-800">
+
+<!-- Header -->
+<header class="bg-white text-center py-4 shadow-sm">
+<h1 class="text-3xl font-bold mb-1">🍳 Recipe Finder</h1>
+<p class="text-gray-500">Discover delicious recipes by ingredient or dish name</p>
+</header>
+
+<!-- Content container -->
+<div class="flex flex-col items-center mt-10">
+
+   <!-- Search bar -->
+  <div class="relative w-[400px] mt-4 flex gap-2">
+    <div class="relative flex-1">
+        <input id="searchInput" type="text" placeholder="Search by ingredient or dish name"
+            class="w-full border border-orange-700 rounded-md px-4 py-2 pr-24 focus:outline-none focus:ring-2 focus:ring-orange-400">
+        <button id="searchBtn"
+            class="absolute right-1.5 top-1.5 bottom-2 bg-orange-500 text-white pl-4 pr-4 text-[12px] rounded-[5px] hover:bg-orange-600 transition">
+            Search
+        </button>
+    </div>
+    <button id="clearBtn"
+        class="bg-gray-200 text-gray-700 text-[12px] px-4 rounded-[5px] hover:bg-gray-300 transition">
+        Clear
+    </button>
+</div>
+
+
+  <!-- Chef Illustration -->
+  <div id="chefSection" class="mt-10 text-center">
+      <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="Chef Icon"
+          class="mx-auto w-16 h-16">
+      <h2 class="mt-4 text-xl font-semibold">Ready to cook something amazing?</h2>
+      <p class="text-gray-600 mt-2 max-w-md">
+          Search for recipes by entering an ingredient you have or the name of a dish you'd like to make.
+      </p>
+  </div>
+
+  <!-- Tags -->
+  <div id="tagSection" class="mt-6 flex flex-wrap justify-center gap-3">
+      <button class="tag bg-orange-100 text-orange-700 px-4 py-1 rounded-full hover:bg-orange-200">Chicken</button>
+      <button class="tag bg-orange-100 text-orange-700 px-4 py-1 rounded-full hover:bg-orange-200">Pasta</button>
+      <button class="tag bg-orange-100 text-orange-700 px-4 py-1 rounded-full hover:bg-orange-200">Chocolate</button>
+      <button class="tag bg-orange-100 text-orange-700 px-4 py-1 rounded-full hover:bg-orange-200">Beef</button>
+      <button class="tag bg-orange-100 text-orange-700 px-4 py-1 rounded-full hover:bg-orange-200">Salad</button>
+      <button class="tag bg-orange-100 text-orange-700 px-4 py-1 rounded-full hover:bg-orange-200">Soup</button>
+  </div>
+
+  <!-- Result Count -->
+  <h2 id="resultCount" class="text-xl font-semibold mt-8 hidden text-left w-full px-[60px]"></h2>
+
+  <!-- Search Results -->
+  <div id="recipesContainer" class="mt-10 flex flex-wrap justify-center gap-6"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

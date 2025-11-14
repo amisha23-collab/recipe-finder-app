@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Recipe Details</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background-color: #fff8f0;
+  }
+
+  .soft-card {
+    box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+  }
+
+  .instr-box {
+    background: rgba(244, 246, 250, 0.9);
+    border-radius: 10px;
+    padding: 14px;
+  }
+</style>
+</head>
+<body class="text-gray-800">
+
+<!-- Header -->
+<header class="bg-white text-center py-6 shadow-sm">
+  <h1 class="text-3xl font-extrabold tracking-tight">🔍 Recipe Finder</h1>
+  <p class="text-gray-500 mt-1">Discover delicious recipes by ingredient or dish name</p>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 mt-10">
+
+  <!-- Back -->
+  <button id="backBtn" class="text-orange-600 mb-6 flex items-center gap-2 hover:underline">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to results
+  </button>
+
+  <!-- Top card: image left / info right -->
+  <section id="recipeHeader" class="bg-white rounded-2xl soft-card overflow-hidden grid grid-cols-1 md:grid-cols-2">
+    <div class="p-0">
+      <img id="recipeImage" src="" alt="Recipe Image" class="w-full h-80 md:h-full object-cover">
+    </div>
+
+    <div class="p-8">
+      <h2 id="recipeTitle" class="text-3xl font-extrabold leading-tight mb-3"></h2>
+
+      <div id="recipeTags" class="flex flex-wrap gap-3 mb-4"></div>
+
+      <div class="flex items-center gap-6 text-gray-600 mb-6">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20.5A8.5 8.5 0 1 0 3.5 12 8.51 8.51 0 0 0 12 20.5z" />
+          </svg>
+          <span class="text-sm">Prep &amp; Cook</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4a2 2 0 0 0 2 2h2" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21v-4a2 2 0 0 0-2-2h-2" />
+          </svg>
+          <span class="text-sm">Serves 4–6</span>
+        </div>
+      </div>
+
+      <a id="videoBtn" href="#" target="_blank" class="inline-block bg-red-500 text-white px-4 py-2 rounded-lg shadow-sm hover:bg-red-600 transition">Watch Video Tutorial</a>
+    </div>
+  </section>
+
+  <!-- Bottom: Ingredients & Instructions -->
+  <section class="grid md:grid-cols-2 gap-6 mt-10 mb-10 items-start">
+    <!-- Ingredients card -->
+    <aside class="bg-white rounded-2xl soft-card p-6">
+      <h3 class="text-xl font-semibold mb-4">Ingredients</h3>
+      <ul id="ingredientsList" class="space-y-3 text-gray-700 ml-4 mr-4"></ul>
+    </aside>
+
+    <!-- Instructions card -->
+    <div class="bg-white rounded-2xl soft-card p-6">
+      <h3 class="text-xl font-semibold mb-4">Instructions</h3>
+      <div id="instructionsContainer" class="space-y-4"></div>
+    </div>
+  </section>
+</main>
+
+<script src="recipe.js"></script>
+
+</body>
+</html>
